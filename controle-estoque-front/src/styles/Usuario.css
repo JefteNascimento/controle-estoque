@@ -1,0 +1,164 @@
+.container {
+  max-width: 1100px;
+  margin: 100px auto 40px;
+  padding: 20px;
+}
+
+/* TÍTULO */
+h1 {
+  text-align: center;
+  color: #60a5fa;
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+/* CARDS */
+.card {
+  background-color: #ffffff;
+  padding: 30px; /* aumentei */
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* SUBTÍTULO */
+.card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #374151;
+}
+
+/* FORM */
+form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px; /* 🔥 MAIS ESPAÇO ENTRE INPUTS */
+  margin-top: 10px;
+}
+
+/* INPUTS */
+input,
+select {
+  padding: 14px; /* 🔥 maior conforto */
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  transition: 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* BOTÕES */
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* BOTÃO SALVAR */
+button[type="submit"] {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  grid-column: span 2;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+}
+
+/* CANCELAR */
+.btn-cancelar {
+  background-color: #9ca3af;
+  color: white;
+}
+
+.btn-cancelar:hover {
+  background-color: #6b7280;
+}
+
+/* TABELA */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+/* HEADER */
+thead {
+  background-color: #1f2937;
+  color: white;
+}
+
+th {
+  padding: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* LINHAS */
+td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+/* HOVER LINHA */
+tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* AÇÕES */
+.acoes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* BOTÃO EDITAR */
+.btn-editar {
+  background-color: #38bdf8;
+  color: white;
+}
+
+.btn-editar:hover {
+  background-color: #0ea5e9;
+}
+
+/* BOTÃO EXCLUIR */
+.btn-excluir {
+  background-color: #ef4444;
+  color: white;
+}
+
+.btn-excluir:hover {
+  background-color: #dc2626;
+}
+
+/* MENSAGEM */
+.mensagem {
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.mensagem.sucesso {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.mensagem.erro {
+  background-color: #fee2e2;
+  color: #991b1b;
+}

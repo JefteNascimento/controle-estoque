@@ -1,0 +1,77 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background-color: #111827;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* 3 partes iguais */
+  align-items: center;
+
+  padding: 0 30px;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+/* ESQUERDA */
+.navbar-left {
+  justify-self: start;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* CENTRO (AGORA CENTRALIZADO DE VERDADE) */
+.navbar-center {
+  justify-self: center;
+  display: flex;
+  gap: 12px;
+}
+
+/* DIREITA */
+.navbar-right {
+  justify-self: end;
+}
+
+/* LINKS */
+.nav-link {
+  color: #d1d5db;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  background-color: #374151;
+  color: white;
+}
+
+.nav-link.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* BOTÃO SAIR */
+.btn-logout {
+  background-color: #ef4444;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-logout:hover {
+  background-color: #dc2626;
+}
+
+.usuario-logado {
+  color: #d1d5db;
+  font-weight: 600;
+  margin-right: 12px;
+}

@@ -1,0 +1,111 @@
+package com.jefte.controleestoque.service;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.jefte.controleestoque.DTO.ProdutoRequestDTO;
+import com.jefte.controleestoque.DTO.ProdutoResponseDTO;
+import com.jefte.controleestoque.entity.Produto;
+import com.jefte.controleestoque.exception.RecursoNaoEncontradoException;
+import com.jefte.controleestoque.exception.RegraDeNegocioException;
+import com.jefte.controleestoque.repository.ProdutoRepository;
+
+import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
+
+@Service
+public class ProdutoService {
+	
+	private final ProdutoRepository produtoRepository;
+
+	public ProdutoService(ProdutoRepository produtoRepository) {
+	    this.produtoRepository = produtoRepository;
+	}
+
+	
+	public ProdutoResponseDTO novoProduto(ProdutoRequestDTO dto) {
+		
+		Produto produto = new Produto();
+		produto.setNome(dto.getNome());
+		produto.setDescricao(dto.getDescricao());
+		produto.setCategoria(dto.getCategoria());
+		produto.setPreco(dto.getPreco());
+		produto.setQuantidade(dto.getQuantidade());
+		
+		Produto produtoSalvo = produtoRepository.save(produto);
+		return converterParaResponseDTO(produtoSalvo);
+		
+	}
+
+	public List<ProdutoResponseDTO> Buscar() {
+		
+		List<Produto> listar = produtoRepository.findAllByOrderByNomeAsc();
+		
+		return listar.stream()
+		        .map(this::converterParaResponseDTO)
+		        .toList();
+	}
+
+
+	public ProdutoResponseDTO BuscarPorId(Long id) {
+	    
+		Produto resultado = produtoRepository.findById(id) 
+				.orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado."));
+
+		return converterParaResponseDTO(resultado);
+		
+	}
+	
+    public ProdutoResponseDTO converterParaResponseDTO (Produto produto) {
+		
+		ProdutoResponseDTO resposta = new ProdutoResponseDTO();
+		resposta.setId(produto.getId());
+		resposta.setNome(produto.getNome());
+		resposta.setDescricao(produto.getDescricao());
+		resposta.setCategoria(produto.getCategoria());
+		resposta.setPreco(produto.getPreco());
+		resposta.setQuantidade(produto.getQuantidade());
+		resposta.setDataCadastro(produto.getDataCadastro());
+		return resposta;
+		
+	}
+
+
+	public void Deletar(Long id) {
+		
+		Produto produto = produtoRepository.findById(id)
+				.orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado."));
+		
+		produtoRepository.delete(produto);
+		
+	}
+
+
+	@Transactional
+	public ProdutoResponseDTO editarProduto(@Valid ProdutoRequestDTO dto,Long id) {
+		
+		Produto produto = produtoRepository.findById(id)
+				.orElseThrow(() -> new RecursoNaoEncontradoException("Produto nao encontrado"));
+		
+		if (dto.getPreco() == null || dto.getPreco().compareTo(BigDecimal.ZERO) <= 0) {
+		    throw new RegraDeNegocioException("Preço inválido");
+		}
+		
+		 if (produtoRepository.existsByNomeAndIdNot(dto.getNome(), id)) {
+		        throw new RegraDeNegocioException("Já existe produto com esse nome");
+		}
+
+		
+		produto.setNome(dto.getNome());
+		produto.setDescricao(dto.getDescricao());
+		produto.setPreco(dto.getPreco());
+		produto.setCategoria(dto.getCategoria());
+		
+		return converterParaResponseDTO(produto);
+		
+		
+	}
+
+}
