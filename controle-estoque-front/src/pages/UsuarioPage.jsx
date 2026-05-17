@@ -133,7 +133,7 @@ function UsuarioPage() {
   }
 
   return (
-    <div className="container">      
+     <div className="page-container">
 
       {mensagem && (
         <div className={`mensagem ${tipoMensagem}`}>

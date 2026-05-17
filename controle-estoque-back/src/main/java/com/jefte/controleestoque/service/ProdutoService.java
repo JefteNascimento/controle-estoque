@@ -1,8 +1,12 @@
 package com.jefte.controleestoque.service;
 
+
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.jefte.controleestoque.DTO.ProdutoRequestDTO;
@@ -39,17 +43,23 @@ public class ProdutoService {
 		
 	}
 
-	public List<ProdutoResponseDTO> Buscar() {
+	public Page<ProdutoResponseDTO> buscarTodos(Long id, Pageable pageable) {
 		
-		List<Produto> listar = produtoRepository.findAllByOrderByNomeAsc();
+		if(id != null) {
+			
+			Produto produto = produtoRepository.findById(id).orElseThrow(() -> new RuntimeException("Produto não encontrado!"));
+			
+			ProdutoResponseDTO dto = converterParaResponseDTO(produto);
+			
+			return new PageImpl<>(List.of(dto), pageable, 1);
+		}
 		
-		return listar.stream()
-		        .map(this::converterParaResponseDTO)
-		        .toList();
+	    return produtoRepository.findAll(pageable)
+	            .map(this::converterParaResponseDTO);
 	}
 
 
-	public ProdutoResponseDTO BuscarPorId(Long id) {
+	public ProdutoResponseDTO buscarPorId(Long id) {
 	    
 		Produto resultado = produtoRepository.findById(id) 
 				.orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado."));

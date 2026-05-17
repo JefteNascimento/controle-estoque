@@ -2,6 +2,10 @@ package com.jefte.controleestoque.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,51 +39,68 @@ public class MovimentacaoController {
 	
 	
 	@PostMapping
-	public ResponseEntity<MovimentacaoResponseDTO> salvar(@RequestBody @Valid MovimentacaoRequestDTO dto){
+	public ResponseEntity<MovimentacaoResponseDTO> novaMovimentacao(@RequestBody @Valid MovimentacaoRequestDTO dto){
 		
-		MovimentacaoResponseDTO resposta = movimentacaoService.salvar(dto);
+		MovimentacaoResponseDTO resposta = movimentacaoService.novaMovimentacao(dto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(resposta);
 	}
 	
 	@PutMapping("/{id}")
-	public ResponseEntity<MovimentacaoResponseDTO> editar(@Valid @PathVariable Long id, @RequestBody EditarMovimentacaoDTO dto){
+	public ResponseEntity<MovimentacaoResponseDTO> editarMovimentacao(@Valid @PathVariable Long id, @RequestBody EditarMovimentacaoDTO dto){
 		
-		MovimentacaoResponseDTO resultado = movimentacaoService.editar(id,dto);
+		MovimentacaoResponseDTO resultado = movimentacaoService.editarMovimentacao(id,dto);
 		return ResponseEntity.ok(resultado);
 		
 	}
 	
-//	@GetMapping
-//	public ResponseEntity<List<MovimentacaoResponseDTO>> buscar(){
-//		
-//		List<MovimentacaoResponseDTO> resposta = movimentacaoService.buscar();
-//		return ResponseEntity.ok(resposta);
-//		
-//	}
+	@GetMapping("/{id}")
+	public ResponseEntity<MovimentacaoResponseDTO> buscarPorId(@PathVariable Long id){
+		
+		MovimentacaoResponseDTO resposta = movimentacaoService.buscarPorId(id);
+		return ResponseEntity.ok(resposta);
+		
+	}
 	
 	@GetMapping
-	public ResponseEntity<List<MovimentacaoResponseDTO>> buscar(
-	        @RequestParam(required = false) Long id,
-	        @RequestParam(required = false) String produtoNome) {
+	public ResponseEntity<Page<MovimentacaoResponseDTO>> buscarMovimentacao(	       
 
-	    List<MovimentacaoResponseDTO> resposta =
-	            movimentacaoService.buscar(id, produtoNome);
+	        @RequestParam(required = false) String produtoNome,
+
+	        @RequestParam(required = false) TipoMovimentacao tipoMovimentacao,
+	        
+	        @PageableDefault(
+	                size = 10,
+	                sort = "dataMovimentacao",
+	                direction = Sort.Direction.DESC
+	        ) Pageable pageable) {
+
+	    Page<MovimentacaoResponseDTO> resposta =
+	            movimentacaoService.buscarMovimentacao(produtoNome, tipoMovimentacao, pageable);
 
 	    return ResponseEntity.ok(resposta);
 	}
 	
-	@GetMapping("/tipo/{tipoMovimentacao}")
-	public ResponseEntity<List<MovimentacaoResponseDTO>> buscarPorMovimentacao(@PathVariable TipoMovimentacao tipoMovimentacao){
-		
-		List<MovimentacaoResponseDTO> resultado = movimentacaoService.buscarPorTipoMovimentacao(tipoMovimentacao);
-		return ResponseEntity.ok(resultado);
-	}
-	
+//	@GetMapping("/tipo/{tipoMovimentacao}")
+//	public ResponseEntity<Page<MovimentacaoResponseDTO>> buscarPorMovimentacao(
+//			
+//			@PathVariable TipoMovimentacao tipoMovimentacao,
+//			
+//			 @PageableDefault(
+//		                size = 10,
+//		                sort = "dataMovimentacao",
+//		                direction = Sort.Direction.DESC
+//		        ) Pageable pageable
+//			){
+//		
+//		Page<MovimentacaoResponseDTO> resultado = movimentacaoService.buscarPorTipoMovimentacao(tipoMovimentacao, pageable);
+//		return ResponseEntity.ok(resultado);
+//	}
+//	
 	@GetMapping("/tipo/{tipoMovimentacao}/{produtoId}")
-	public ResponseEntity<List<MovimentacaoResponseDTO>> buscarPorProdutoAndMovimentacao(@PathVariable TipoMovimentacao tipoMovimentacao, @PathVariable Long produtoId )
+	public ResponseEntity<Page<MovimentacaoResponseDTO>> buscarPorProdutoAndMovimentacao(@PathVariable TipoMovimentacao tipoMovimentacao, @PathVariable Long produtoId )
 	{
 		
-		List<MovimentacaoResponseDTO> resultado = movimentacaoService.buscarPorProdutoandMovimentacao(tipoMovimentacao,produtoId);
+		Page<MovimentacaoResponseDTO> resultado = movimentacaoService.buscarPorProdutoandMovimentacao(tipoMovimentacao,produtoId);
 		return ResponseEntity.ok(resultado);
 	}
 

@@ -1,6 +1,8 @@
 package com.jefte.controleestoque.repository;
 
+
 import java.util.List;
+
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -11,5 +13,7 @@ public interface ProdutoRepository extends JpaRepository<Produto, Long>{
 	boolean existsByNomeAndIdNot(String nome, Long id);
 	
 	List<Produto> findAllByOrderByNomeAsc();
+
+	
 
 }

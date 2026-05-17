@@ -26,8 +26,7 @@ h1 {
 form {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 16px;
+  gap: 14px;
 }
 
 input {
@@ -41,6 +40,13 @@ input:disabled {
   background-color: #e5e7eb;
   cursor: not-allowed;
 }
+
+form button[type="submit"] {
+  width: 180px;
+  justify-self: end;
+  grid-column: 3;
+}
+
 
 button {
   padding: 10px 18px;
@@ -125,3 +131,6 @@ tr:hover {
   background-color: #fee2e2;
   color: #991b1b;
 }
+
+
+

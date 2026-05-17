@@ -54,6 +54,22 @@ body {
   margin: 0;
 }
 
+.page-container {
+   max-width: 900px;
+  margin: 100px auto 40px;
+  padding: 20px;
+}
+.card {
+  width: 100%;
+  background-color: white;
+  padding: 28px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-sizing: border-box;
+}
+
+
+
 #root {
   width: 1126px;
   max-width: 100%;

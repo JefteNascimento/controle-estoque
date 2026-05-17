@@ -25,7 +25,11 @@ function DashboardPage() {
   }
 
   function formatarData(data) {
-    return new Date(data).toLocaleString("pt-BR");
+    if (!data) {
+    return "Data não informada";
+    }
+
+  return data;
   }
 
   // 📊 cálculos

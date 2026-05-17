@@ -8,6 +8,7 @@
   color: white;
   font-size: 38px;
   margin-bottom: 30px;
+  text-align: center;
 }
 
 .dashboard-cards {
@@ -24,6 +25,12 @@
   padding: 24px;
   color: white;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: 0.2s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+  border-color: #2563eb;
 }
 
 .dashboard-card span {
@@ -54,6 +61,7 @@
 .dashboard-table-card h2 {
   margin-top: 0;
   margin-bottom: 20px;
+  text-align: center;
 }
 
 .dashboard-table-card table {
@@ -61,17 +69,41 @@
   border-collapse: collapse;
 }
 
-.dashboard-table-card th {
-  color: #cbd5e1;
-  text-align: left;
-  padding: 14px;
-  border-bottom: 1px solid #334155;
-}
-
+.dashboard-table-card th,
 .dashboard-table-card td {
-  padding: 14px;
+  padding: 14px 12px;
   border-bottom: 1px solid #1f2937;
   color: #e5e7eb;
+  text-align: left;
+}
+
+.dashboard-table-card th {
+  color: #cbd5e1;
+  background-color: #1e293b;
+}
+
+/* Centraliza Tipo e Quantidade */
+.dashboard-table-card th:nth-child(3),
+.dashboard-table-card td:nth-child(3),
+.dashboard-table-card th:nth-child(4),
+.dashboard-table-card td:nth-child(4) {
+  text-align: center;
+}
+
+.dashboard-table-card tbody tr {
+  transition: 0.2s;
+}
+
+.dashboard-table-card tbody tr:hover {
+  background-color: #ffffff;
+}
+
+.dashboard-table-card tbody tr:hover td {
+  color: #000000;
+}
+
+.dashboard-table-card tbody tr:hover .badge {
+  color: white;
 }
 
 .badge {
@@ -90,13 +122,3 @@
   background-color: #991b1b;
   color: white;
 }
-
-.dashboard-table-card tbody tr:hover {
-  background-color: #ffffff;
-  color: #000000;
-}
-
-.dashboard-table-card tbody tr:hover td {
-  color: #000000;
-}
-
