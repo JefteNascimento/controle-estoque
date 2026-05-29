@@ -132,5 +132,11 @@ tr:hover {
   color: #991b1b;
 }
 
-
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
 

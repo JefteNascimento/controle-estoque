@@ -2,6 +2,10 @@ package com.jefte.controleestoque.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -31,27 +35,32 @@ public class UsuarioController {
 		this.usuarioService = usuarioService;
 	}
 
-	@PreAuthorize("hasRole('ADMIN')")
+	@PreAuthorize("hasRole('ADMIN')") // aqui eu estou limitando o acesso, permitindo somente admin
 	@PostMapping
-	public ResponseEntity<UsuarioResponseDTO> cadastrar(@RequestBody @Valid UsuarioRequestDTO dto){
-		
-		UsuarioResponseDTO resultado = usuarioService.cadastrar(dto);
+	public ResponseEntity<UsuarioResponseDTO> cadastrar (@RequestBody @Valid UsuarioRequestDTO dto){
+	//criando uma classe publica que possui um retorno do tipo responseEntity. o response entity e uma classe do java que permite
+    // montar e controlar uma resposta http completa, com status,headers e body
+		UsuarioResponseDTO resultado = usuarioService.cadastrar(dto);		
 		return ResponseEntity.status(HttpStatus.CREATED).body(resultado);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@PutMapping("/{id}")
-	public ResponseEntity<UsuarioResponseDTO> EditarUsuario(@RequestBody @Valid UsuarioRequestDTO dto, @PathVariable Long id){
+	public ResponseEntity<UsuarioResponseDTO> editar(@RequestBody @Valid UsuarioRequestDTO dto, @PathVariable Long id){
 		
-		UsuarioResponseDTO resultado = usuarioService.editarUsuario(dto,id);
+		UsuarioResponseDTO resultado = usuarioService.editar(dto,id);
 		return ResponseEntity.status(HttpStatus.CREATED).body(resultado);
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@GetMapping
-	public ResponseEntity<List<UsuarioResponseDTO>> listar(){
+	public ResponseEntity<Page<UsuarioResponseDTO>> buscar(@PageableDefault(
+            size = 10,
+            sort = "perfil",
+            direction = Sort.Direction.ASC
+    ) Pageable pageable){
 		
-		List<UsuarioResponseDTO> resultado = usuarioService.listar();
+		Page<UsuarioResponseDTO> resultado = usuarioService.buscar(pageable);
 		return ResponseEntity.ok(resultado);
 		
 	}

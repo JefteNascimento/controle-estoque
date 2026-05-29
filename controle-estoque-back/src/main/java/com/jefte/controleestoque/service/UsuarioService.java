@@ -2,6 +2,8 @@ package com.jefte.controleestoque.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +15,6 @@ import com.jefte.controleestoque.exception.RegraDeNegocioException;
 import com.jefte.controleestoque.repository.UsuarioRepository;
 
 import jakarta.transaction.Transactional;
-import jakarta.validation.Valid;
 
 @Service
 public class UsuarioService {
@@ -60,7 +61,7 @@ public class UsuarioService {
 	}
 
 	@Transactional
-	public UsuarioResponseDTO editarUsuario(UsuarioRequestDTO dto,Long id) {
+	public UsuarioResponseDTO editar(UsuarioRequestDTO dto,Long id) {
 		
 		Usuario usuario = usuarioRepository.findById(id)
 				.orElseThrow(() -> new RecursoNaoEncontradoException("Usuario nao encontrado!"));
@@ -79,11 +80,11 @@ public class UsuarioService {
 	}
 
 
-	public List<UsuarioResponseDTO> listar() {
+	public Page<UsuarioResponseDTO> buscar(Pageable pageable) {
 		
-		List<Usuario> listarUsuarios = usuarioRepository.findAll();
+		Page<Usuario> listarUsuarios = usuarioRepository.findAll(pageable);
 		
-		return listarUsuarios.stream().map(this::converterParaResponseDTO).toList();
+		return listarUsuarios.map(this::converterParaResponseDTO);
 	}
 
 

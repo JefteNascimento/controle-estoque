@@ -29,7 +29,7 @@ public class ProdutoService {
 	}
 
 	
-	public ProdutoResponseDTO novoProduto(ProdutoRequestDTO dto) {
+	public ProdutoResponseDTO cadastrar(ProdutoRequestDTO dto) {
 		
 		Produto produto = new Produto();
 		produto.setNome(dto.getNome());
@@ -83,7 +83,7 @@ public class ProdutoService {
 	}
 
 
-	public void Deletar(Long id) {
+	public void deletar(Long id) {
 		
 		Produto produto = produtoRepository.findById(id)
 				.orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado."));
@@ -94,7 +94,7 @@ public class ProdutoService {
 
 
 	@Transactional
-	public ProdutoResponseDTO editarProduto(@Valid ProdutoRequestDTO dto,Long id) {
+	public ProdutoResponseDTO editar(@Valid ProdutoRequestDTO dto,Long id) {
 		
 		Produto produto = produtoRepository.findById(id)
 				.orElseThrow(() -> new RecursoNaoEncontradoException("Produto nao encontrado"));
@@ -114,8 +114,26 @@ public class ProdutoService {
 		produto.setCategoria(dto.getCategoria());
 		
 		return converterParaResponseDTO(produto);
+	}
+
+
+	public Page<ProdutoResponseDTO> buscar(String produtoNome, String categoria,Pageable pageable) {
 		
+		if(produtoNome != null && !produtoNome.isBlank()) {
+			
+			Page<Produto> produtos = produtoRepository.findByNomeContainingIgnoreCase(produtoNome,pageable);
+			return produtos.map(this::converterParaResponseDTO);
+		}
 		
+		if( categoria != null && !categoria.isBlank()) {
+			
+			Page<Produto> produtos = produtoRepository.findByCategoriaContainingIgnoreCase(categoria,pageable);
+			return produtos.map(this::converterParaResponseDTO);
+		}
+		
+		Page<Produto> listar = produtoRepository.findAll(pageable);
+		
+		return listar.map(this::converterParaResponseDTO);
 	}
 
 }

@@ -5,6 +5,9 @@ import "../styles/produto.css";
 function ProdutoPage() {
   const [produtos, setProdutos] = useState([]);
 
+  const [paginaAtual, setPaginaAtual] = useState(0);
+  const [totalPaginas, setTotalPaginas] = useState(0);
+
   const [editandoId, setEditandoId] = useState(null);
 
   const [mensagem, setMensagem] = useState("");
@@ -17,7 +20,7 @@ function ProdutoPage() {
   const [quantidade, setQuantidade] = useState("");
 
   useEffect(() => {
-    buscarProdutos();
+    buscarProdutos(0);
   }, []);
 
   function formatarPreco(valor) {
@@ -46,9 +49,13 @@ function ProdutoPage() {
     setPreco(valor);
   }
 
-  function buscarProdutos() {
-    api.get("/produtos")
-      .then(response => setProdutos(response.data))
+  function buscarProdutos(pagina = 0) {
+    api.get(`/produtos?page=${pagina}&size=10`)
+      .then(response => {
+        setProdutos(response.data.content);
+        setPaginaAtual(response.data.number);
+        setTotalPaginas(response.data.totalPages);
+      })
       .catch(error => console.error("Erro ao buscar produtos:", error));
   }
 
@@ -100,7 +107,7 @@ function ProdutoPage() {
       api.put(`/produtos/${editandoId}`, produtoAtualizado)
         .then(() => {
           limparFormulario();
-          buscarProdutos();
+          buscarProdutos(paginaAtual);
           mostrarMensagem("Produto atualizado com sucesso!", "sucesso");
         })
         .catch(error => {
@@ -125,7 +132,7 @@ function ProdutoPage() {
     api.post("/produtos", novoProduto)
       .then(() => {
         limparFormulario();
-        buscarProdutos();
+        buscarProdutos(0);
         mostrarMensagem("Produto cadastrado com sucesso!", "sucesso");
       })
       .catch(error => {
@@ -151,7 +158,7 @@ function ProdutoPage() {
 
     api.delete(`/produtos/${id}`)
       .then(() => {
-        buscarProdutos();
+        buscarProdutos(paginaAtual);
         mostrarMensagem("Produto excluído com sucesso!", "sucesso");
       })
       .catch(error => {
@@ -163,8 +170,20 @@ function ProdutoPage() {
       });
   }
 
+  function paginaAnterior() {
+    if (paginaAtual > 0) {
+      buscarProdutos(paginaAtual - 1);
+    }
+  }
+
+  function proximaPagina() {
+    if (paginaAtual < totalPaginas - 1) {
+      buscarProdutos(paginaAtual + 1);
+    }
+  }
+
   return (
-     <div className="page-container">
+    <div className="page-container">
       {mensagem && (
         <div className={`mensagem ${tipoMensagem}`}>
           {mensagem}
@@ -261,6 +280,20 @@ function ProdutoPage() {
             ))}
           </tbody>
         </table>
+
+        <div className="paginacao">
+          <button onClick={paginaAnterior} disabled={paginaAtual === 0}>
+            Anterior
+          </button>
+
+          <span>
+            Página {paginaAtual + 1} de {totalPaginas}
+          </span>
+
+          <button onClick={proximaPagina} disabled={paginaAtual >= totalPaginas - 1}>
+            Próxima
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -38,29 +38,29 @@ public class ProdutoController {
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping
-	public ResponseEntity<ProdutoResponseDTO> novoProduto (@RequestBody @Valid ProdutoRequestDTO dto) {
+	public ResponseEntity<ProdutoResponseDTO> cadastrar (@RequestBody @Valid ProdutoRequestDTO dto) {
 		
-	 ProdutoResponseDTO resposta = produtoService.novoProduto(dto);
+	 ProdutoResponseDTO resposta = produtoService.cadastrar(dto);
 	 return ResponseEntity.status(HttpStatus.CREATED).body(resposta);
 		
 	}
 	
 	@PreAuthorize("hasRole('ADMIN')")
 	@PutMapping("/{id}")
-	public ResponseEntity<ProdutoResponseDTO> editarProduto (@RequestBody @Valid ProdutoRequestDTO dto, @PathVariable Long id) {
+	public ResponseEntity<ProdutoResponseDTO> editar (@RequestBody @Valid ProdutoRequestDTO dto, @PathVariable Long id) {
 		
-	 ProdutoResponseDTO resposta = produtoService.editarProduto(dto,id);
+	 ProdutoResponseDTO resposta = produtoService.editar(dto,id);
 	 return ResponseEntity.status(HttpStatus.CREATED).body(resposta);
 		
 	}
 	
-	@GetMapping
-	public ResponseEntity<Page<ProdutoResponseDTO>> Buscar (@PageableDefault(size = 1, sort = "id", direction = Sort.Direction.ASC) 
-	Pageable pageable, @RequestParam(required = false) Long id){
-		
-	 Page<ProdutoResponseDTO> resultado = produtoService.buscarTodos(id, pageable);
-	 return ResponseEntity.ok(resultado);
-	}
+//	@GetMapping
+//	public ResponseEntity<Page<ProdutoResponseDTO>> Buscar (@PageableDefault(size = 1, sort = "id", direction = Sort.Direction.ASC) 
+//	Pageable pageable, @RequestParam(required = false) Long id){
+//		
+//	 Page<ProdutoResponseDTO> resultado = produtoService.buscarTodos(id, pageable);
+//	 return ResponseEntity.ok(resultado);
+//	}
 	
 	@GetMapping("/{id}")
 	public ResponseEntity<ProdutoResponseDTO> buscarPorId(@PathVariable Long id){
@@ -69,11 +69,28 @@ public class ProdutoController {
 		return ResponseEntity.ok(resultado);
 	}
 	
+	@GetMapping
+	public ResponseEntity<Page<ProdutoResponseDTO>> buscar(  
+			
+			@RequestParam(required = false) String produtoNome,
+			
+			@RequestParam(required = false) String categoria,  
+			
+			@PageableDefault(
+	                size = 10,
+	                sort = "nome",
+	                direction = Sort.Direction.ASC
+	        ) Pageable pageable){
+		
+		Page<ProdutoResponseDTO> resultado = produtoService.buscar(produtoNome,categoria,pageable);
+		return ResponseEntity.ok(resultado);
+	}
+	
 	@PreAuthorize("hasRole('ADMIN')")
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> Deletar(@PathVariable Long id){
+	public ResponseEntity<Void> deletar(@PathVariable Long id){
 		
-		produtoService.Deletar(id);
+		produtoService.deletar(id);
 		return ResponseEntity.noContent().build();
 	}
 

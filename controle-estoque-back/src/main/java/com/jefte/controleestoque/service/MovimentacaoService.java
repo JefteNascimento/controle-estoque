@@ -43,7 +43,7 @@ public class MovimentacaoService {
 	
 
 	@Transactional
-	public MovimentacaoResponseDTO novaMovimentacao(MovimentacaoRequestDTO dto) {
+	public MovimentacaoResponseDTO cadastrar(MovimentacaoRequestDTO dto) {
 		
 		Produto produto = produtoRepository.findById(dto.getProdutoId())
 				.orElseThrow(() -> new RecursoNaoEncontradoException("Produto não encontrado."));
@@ -114,7 +114,7 @@ public class MovimentacaoService {
 		return converterParaDTO(movimentacao);
 	}
 	
-	public Page<MovimentacaoResponseDTO> buscarMovimentacao(String produtoNome, TipoMovimentacao tipoMovimentacao ,Pageable pageable) {
+	public Page<MovimentacaoResponseDTO> buscar(String produtoNome, TipoMovimentacao tipoMovimentacao ,Pageable pageable) {
 
 	    if (produtoNome != null && !produtoNome.isBlank()) {
 	        return movimentacaoRepository
@@ -142,16 +142,16 @@ public class MovimentacaoService {
 	}
 
 
-	public Page<MovimentacaoResponseDTO> buscarPorProdutoandMovimentacao(TipoMovimentacao tipoMovimentacao, Long produtoId) {
+	public Page<MovimentacaoResponseDTO> buscarPorProdutoandMovimentacao(TipoMovimentacao tipoMovimentacao, Long produtoId,Pageable pageable) {
 		
-		Page<Movimentacao> listar = movimentacaoRepository.findByTipoMovimentacaoAndProdutoId(tipoMovimentacao,produtoId); 
+		Page<Movimentacao> listar = movimentacaoRepository.findByTipoMovimentacaoAndProdutoId(tipoMovimentacao,produtoId,pageable); 
 		
 		return listar.map(this::converterParaDTO);
 	}
 
 
 	@Transactional
-	public MovimentacaoResponseDTO editarMovimentacao(Long id,EditarMovimentacaoDTO dto) {
+	public MovimentacaoResponseDTO editar(Long id,EditarMovimentacaoDTO dto) {
 		
 		Movimentacao movimentacao = movimentacaoRepository.findById(id)
 				.orElseThrow(()-> new RecursoNaoEncontradoException("Movimentacao nao encontrada"));

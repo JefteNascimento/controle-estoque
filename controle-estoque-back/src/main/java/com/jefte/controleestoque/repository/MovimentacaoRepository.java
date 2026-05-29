@@ -17,7 +17,7 @@ public interface MovimentacaoRepository  extends JpaRepository<Movimentacao, Lon
 	
 	Page<Movimentacao> findByTipoMovimentacao(TipoMovimentacao tipoMovimentacao, Pageable pageable);
 
-	Page<Movimentacao> findByTipoMovimentacaoAndProdutoId(TipoMovimentacao tipoMovimentacao, Long produtoId);
+	Page<Movimentacao> findByTipoMovimentacaoAndProdutoId(TipoMovimentacao tipoMovimentacao, Long produtoId,Pageable pageable);
 
 	//List<Movimentacao> findByIdOrProdutoNome(Long id, String nome);
 
